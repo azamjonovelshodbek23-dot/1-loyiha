@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<h1>Asosiy menu</h1>
+
+<a href="{% url 'mashina_qoshish' %}">Mashina qo'shish</a>
+<br>
+{% for tur in turlar %}
+
+<a href="{% url 'mashina' pk=tur.id %}">Mashina turi: {{tur}}</a>
+<br>
+{% endfor %}
+
+<hr>
+{% for mashina in mashinalar %}
+<div>
+    Mashina nomi: {{mashina.name}}
+    <br>
+    Mashina logosi: <img width="80" src="{{mashina.rasm.url}}" alt="">
+    <br>
+    Mashina turi: {{mashina.tur}}
+</div>
+<hr>
+{% endfor %}
+
+ <a href="{% url 'home' %}" class="btn btn-secondary mt-3">⬅️ Orqaga</a>
+</body>
+</html>
